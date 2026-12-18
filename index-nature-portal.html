@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NatureScope | 学术审稿案例与科研配图门户</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAFAFA;
+      color: #111827;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-100 selection:text-rose-900">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 bg-rose-700 text-white flex items-center justify-center font-serif-display font-bold text-lg rounded">
+            N
+          </div>
+          <div>
+            <span class="font-serif-display font-bold text-xl tracking-tight text-gray-900">NatureScope</span>
+            <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 bg-rose-50 text-rose-700 rounded-full border border-rose-200">每日自动更新</span>
+          </div>
+        </div>
+
+        <!-- 导航链接 -->
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+          <a href="#cases" class="hover:text-gray-900 transition-colors">审稿案例库</a>
+          <a href="#gallery" class="hover:text-gray-900 transition-colors">科研配图画廊</a>
+          <a href="#about" class="hover:text-gray-900 transition-colors">策展标准</a>
+        </nav>
+
+        <!-- 右侧按钮 -->
+        <div class="flex items-center space-x-3">
+          <span class="hidden lg:inline-block text-xs text-gray-500">上次同步: 今日 08:00</span>
+          <a href="#about" class="px-4 py-2 text-xs font-semibold text-white bg-gray-900 hover:bg-gray-800 rounded-lg transition-colors">
+            订阅日报
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 首屏 -->
+  <section class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-rose-700 mb-4">
+          <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+          <span>Transparent Peer Review Curation</span>
+        </div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 tracking-tight leading-tight mb-6">
+          解码顶刊审稿博弈，<br />
+          <span class="text-gray-500 italic font-normal">重塑科研视觉表达。</span>
+        </h1>
+        <p class="text-lg text-gray-600 leading-relaxed mb-8">
+          每日自动追踪 <em>Nature</em> 系列子刊公开审稿档案（Peer Review File），提炼审稿人尖锐质疑与作者高情商回复策略，并严选高水准机制图与数据可视化范例。
+        </p>
+
+        <!-- 搜索与快捷筛选 -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜索关键词：如 样本量、机制图、Nature Communications..."
+              class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-rose-600 focus:bg-white transition-all"
+            />
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <div class="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
+            <button onclick="filterCases('all')" class="filter-btn active px-4 py-3 text-xs font-semibold rounded-xl bg-gray-900 text-white whitespace-nowrap transition-colors">全部领域</button>
+            <button onclick="filterCases('生命科学')" class="filter-btn px-4 py-3 text-xs font-semibold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition-colors">生命科学</button>
+            <button onclick="filterCases('材料化学')" class="filter-btn px-4 py-3 text-xs font-semibold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition-colors">材料化学</button>
+            <button onclick="filterCases('计算/AI')" class="filter-btn px-4 py-3 text-xs font-semibold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition-colors">计算/AI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心指标栏 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12 pt-8 border-t border-gray-100">
+        <div>
+          <div class="text-2xl font-bold text-gray-900">128</div>
+          <div class="text-xs text-gray-500 mt-1">累计收录审稿案例</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold text-gray-900">14</div>
+          <div class="text-xs text-gray-500 mt-1">覆盖 Nature 子刊</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold text-gray-900">86</div>
+          <div class="text-xs text-gray-500 mt-1">精选顶刊配图模板</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold text-rose-700">+3</div>
+          <div class="text-xs text-gray-500 mt-1">今日新增精选</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 审稿案例库 -->
+  <section id="cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex justify-between items-end mb-8">
+      <div>
+        <h2 class="font-serif-display text-3xl font-bold text-gray-900">今日精选审稿案例</h2>
+        <p class="text-sm text-gray-500 mt-2">点击任意卡片，查看审稿人英文原句、作者应对策略与避坑指南</p>
+      </div>
+    </div>
+
+    <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 卡片将通过 JS 动态渲染 -->
+    </div>
+  </section>
+
+  <!-- 优秀科研配图画廊 -->
+  <section id="gallery" class="bg-gray-900 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Visual Excellence</span>
+          <h2 class="font-serif-display text-3xl font-bold mt-2">顶刊配图与配色鉴赏</h2>
+          <p class="text-sm text-gray-400 mt-2">拆解 Nature 子刊高颜值机制图与统计图的排版逻辑与色板</p>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 配图卡片将通过 JS 动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部说明 -->
+  <footer id="about" class="bg-white border-t border-gray-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <div class="font-serif-display font-bold text-lg text-gray-900">NatureScope</div>
+        <p class="text-xs text-gray-500 mt-1">基于 GitHub Pages + AI 自动化策展工作流构建。所有案例均源自期刊公开 Transparent Peer Review 档案。</p>
+      </div>
+      <div class="text-xs text-gray-400">
+        © 2026 NatureScope Curation. 仅供学术交流与科研写作学习。
+      </div>
+    </div>
+  </footer>
+
+  <!-- 案例详情弹窗 (Modal) -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-gray-200">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-gray-100 px-6 py-4 flex justify-between items-center">
+        <span id="modalJournal" class="text-xs font-semibold px-2.5 py-1 bg-rose-50 text-rose-700 rounded-md"></span>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-6">
+        <h3 id="modalTitle" class="font-serif-display text-2xl font-bold text-gray-900 leading-snug"></h3>
+        
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+          <div class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">审稿人尖锐质疑</div>
+          <p id="modalCritique" class="text-sm text-gray-800 leading-relaxed mb-3"></p>
+          <blockquote id="modalQuote" class="text-xs italic text-gray-600 border-l-2 border-amber-400 pl-3"></blockquote>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+          <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">作者高情商应对策略</div>
+          <p id="modalRebuttal" class="text-sm text-gray-800 leading-relaxed"></p>
+        </div>
+
+        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+          <div class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Takeaway 避坑指南</div>
+          <p id="modalTakeaway" class="text-sm text-gray-600"></p>
+        </div>
+
+        <div class="pt-2 flex justify-between items-center text-xs text-gray-500">
+          <span id="modalDoi"></span>
+          <button onclick="closeModal()" class="px-4 py-2 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 模拟每日自动抓取并由 AI Skill 提炼后的 JSON 数据
+    const casesData = [
+      {
+        id: 1,
+        journal: "Nature Communications",
+        field: "生命科学",
+        date: "2026-12-18",
+        title: "当审稿人质疑“临床样本量太小”时，如何用统计功效分析优雅反驳？",
+        critique: "审稿人认为该罕见病队列仅纳入 18 例患者，样本量不足以支撑生物标志物的普适性结论，要求补充至少 50 例外部验证队列。",
+        quote: "\"With only n=18 patients in the discovery cohort, the statistical power is severely limited, making the claimed sensitivity over-optimistic.\"",
+        rebuttal: "作者没有硬着头皮去凑无法获取的罕见病样本，而是：1) 首先诚恳承认样本量局限；2) 补充了事后统计功效分析（Post-hoc Power Analysis），证明在当前效应量（Effect Size > 1.8）下，18 例已达到 88% 的检验效能；3) 引入公开数据库的单细胞转录组作为正交验证（Orthogonal Validation），从机制层面闭环。",
+        takeaway: "遇到难以补充样本的质疑时，“效应量 + 功效分析 + 公开数据集正交验证”是成本最低且说服力极强的组合拳。",
+        doi: "DOI: 10.1038/s41467-026-xxxxx-1"
+      },
+      {
+        id: 2,
+        journal: "Nature Methods",
+        field: "计算/AI",
+        date: "2026-12-18",
+        title: "审稿人要求与最新 SOTA 模型对比，但对方代码未开源怎么办？",
+        critique: "审稿人指出论文仅对比了 2024 年的基线模型，要求补充与上个月刚发布的某顶会闭源商业模型的性能对比。",
+        quote: "\"The authors should benchmark their framework against the recently published Model-X to demonstrate true superiority.\"",
+        rebuttal: "作者采取了“先礼后兵”的策略：1) 详细记录了尝试联系 Model-X 原作者及复现其架构的时间线（附邮件截图于补充材料）；2) 指出对方未开源权重且关键超参数缺失；3) 退而求其次，在相同公开数据集上对比了另一个已开源的同期强基线 Model-Y，并在讨论部分客观说明了与 Model-X 的理论复杂度差异。",
+        takeaway: "面对“无法复现的对比要求”，保留沟通证据 + 透明说明不可比原因 + 寻找最佳替代基线，审稿人通常会网开一面。",
+        doi: "DOI: 10.1038/s41592-026-xxxxx-2"
+      },
+      {
+        id: 3,
+        journal: "Communications Chemistry",
+        field: "材料化学",
+        date: "2026-12-17",
+        title: "表征结果被质疑“可能是假象”，如何用原位实验一锤定音？",
+        critique: "审稿人怀疑作者在电镜下观察到的核壳结构变化只是电子束辐照损伤导致的假象，而非真实的催化反应中间态。",
+        quote: "\"It is highly probable that the observed core-shell reconstruction is an artifact induced by high-energy electron beam irradiation.\"",
+        rebuttal: "作者迅速设计了一组低剂量冷冻电镜（Cryo-EM）对照实验，并将电子束流密度降低至原来的 1/10，同时辅以非破坏性的原位拉曼光谱（In-situ Raman）追踪同一特征峰的演变，双重证实了该中间态的真实存在。",
+        takeaway: "对实验“假象”的质疑，最好的回应永远是“换一种完全不同物理原理的非破坏性表征手段”进行交叉印证。",
+        doi: "DOI: 10.1038/s42004-026-xxxxx-3"
+      }
+    ];
+
+    const galleryData = [
+      {
+        title: "多组学时空动态整合机制图",
+        journal: "Nature Communications",
+        tag: "机制示意图",
+        colors: ["#264653", "#2A9D8F", "#E9C46A", "#E76F51"],
+        comment: "采用经典的低饱和度莫兰迪色系（深青+暖橙对比），信息密度极高但通过清晰的虚线分区实现了视觉降噪。",
+        imgUrl: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "单细胞发育轨迹与拟时序热图",
+        journal: "Nature Methods",
+        tag: "数据可视化",
+        colors: ["#0F172A", "#3B82F6", "#10B981", "#F43F5E"],
+        comment: "将 UMAP 降维图与右侧基因表达小提琴图无缝对齐，共享同一套色阶，极大降低了读者的眼球移动成本。",
+        imgUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "纳米催化剂原位表征多面板组合图",
+        journal: "Communications Chemistry",
+        tag: "Multi-panel 排版",
+        colors: ["#1E293B", "#6366F1", "#EC4899", "#F8FAFC"],
+        comment: "严格的 12 栏网格对齐，所有坐标轴字号统一为 7pt Arial，黑白电镜图与彩色能谱图形成极佳的视觉节奏。",
+        imgUrl: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    function renderCases(filterField = 'all', searchText = '') {
+      const grid = document.getElementById('casesGrid');
+      const filtered = casesData.filter(item => {
+        const matchField = filterField === 'all' || item.field === filterField;
+        const matchSearch = !searchText || 
+          item.title.toLowerCase().includes(searchText.toLowerCase()) ||
+          item.journal.toLowerCase().includes(searchText.toLowerCase()) ||
+          item.critique.toLowerCase().includes(searchText.toLowerCase());
+        return matchField && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">未找到匹配的审稿案例，请尝试其他关键词。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article onclick="openModal(${item.id})" class="group bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-xl hover:border-rose-200 transition-all cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-4">
+              <span class="font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md">${item.journal}</span>
+              <span class="text-gray-400">${item.date}</span>
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-gray-900 group-hover:text-rose-700 transition-colors leading-snug mb-3">
+              ${item.title}
+            </h3>
+            <p class="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-4">
+              ${item.critique}
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs font-medium">
+            <span class="text-gray-500"># ${item.field}</span>
+            <span class="text-gray-900 group-hover:translate-x-1 transition-transform inline-flex items-center">
+              查看拆解
+              <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = galleryData.map(item => `
+        <div class="bg-gray-800/60 border border-gray-700 rounded-2xl overflow-hidden hover:border-gray-500 transition-all">
+          <div class="aspect-video overflow-hidden bg-gray-900 relative">
+            <img src="${item.imgUrl}" alt="${item.title}" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 left-3 text-xs font-medium px-2.5 py-1 bg-gray-900/80 backdrop-blur text-gray-200 rounded-md">
+              ${item.tag}
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-rose-400 font-medium mb-1">${item.journal}</div>
+            <h3 class="font-serif-display text-lg font-bold text-white mb-3">${item.title}</h3>
+            <p class="text-xs text-gray-300 leading-relaxed mb-4">${item.comment}</p>
+            <div class="flex items-center space-x-2 pt-3 border-t border-gray-700/80">
+              <span class="text-xs text-gray-400 mr-1">提取色板:</span>
+              ${item.colors.map(c => `<span class="w-5 h-5 rounded-full border border-white/20" style="background-color: ${c}" title="${c}"></span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let currentField = 'all';
+    function filterCases(field) {
+      currentField = field;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.textContent.includes(field) || (field === 'all' && btn.textContent.includes('全部'))) {
+          btn.classList.remove('bg-gray-100', 'text-gray-700');
+          btn.classList.add('bg-gray-900', 'text-white');
+        } else {
+          btn.classList.remove('bg-gray-900', 'text-white');
+          btn.classList.add('bg-gray-100', 'text-gray-700');
+        }
+      });
+      renderCases(currentField, document.getElementById('searchInput').value);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      renderCases(currentField, e.target.value);
+    });
+
+    function openModal(id) {
+      const item = casesData.find(c => c.id === id);
+      if (!item) return;
+      document.getElementById('modalJournal').textContent = `${item.journal} · ${item.date}`;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalCritique').textContent = item.critique;
+      document.getElementById('modalQuote').textContent = item.quote;
+      document.getElementById('modalRebuttal').textContent = item.rebuttal;
+      document.getElementById('modalTakeaway').textContent = item.takeaway;
+      document.getElementById('modalDoi').textContent = item.doi;
+      document.getElementById('caseModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('caseModal').classList.add('hidden');
+    }
+
+    // 初始化渲染
+    renderCases();
+    renderGallery();
+  </script>
+<script>window.parent.postMessage({ action: "ready" }, "*"); 
+ 
+window.console = new Proxy(console, {
+  get(target, prop) {
+    if (['log', 'warn', 'error'].includes(prop)) {
+      return new Proxy(target[prop], {
+        apply(fn, thisArg, args) {
+          fn.apply(thisArg, args);
+          window.parent.postMessage({ action: 'console', 
+            type: prop, 
+            args: args.map((arg) => {
+              try {
+                return JSON.stringify(arg).replace(/^["']|["']$/g, '');
+              } catch (e) {
+                return arg;
+              }
+            }) 
+          }, '*');
+        }
+      });
+    }
+    return target[prop];
+  }
+});
+</script></body>
+</html>
